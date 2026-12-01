@@ -1,0 +1,5 @@
+/dist/
+/rover-server
+/android/.gradle/
+/android/**/build/
+/android/local.properties

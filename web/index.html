@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="sr-Latn" data-state="locked">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1018">
+  <title>Rover · Kamera uživo</title>
+  <link rel="stylesheet" href="/screen.css">
+  <script src="/viewer.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Rover</div>
+      <div class="status" role="status"><span class="status-dot" aria-hidden="true"></span><span id="status">Pristup zaključan</span></div>
+    </div>
+  </header>
+  <main>
+    <div class="page-heading">
+      <h1>Kamera uživo</h1>
+      <button id="logout" class="quiet" type="button" hidden>Odjavi se</button>
+    </div>
+    <section class="monitor" id="monitor" aria-label="Prikaz kamere">
+      <div class="monitor-header">
+        <span class="source-name"><span class="camera-icon" aria-hidden="true"></span>Zadnja kamera</span>
+        <span class="monitor-meta" id="resolution" hidden></span>
+      </div>
+      <div class="viewport">
+        <canvas id="video" aria-label="Video sa kamere rovera" hidden></canvas>
+        <div class="empty" id="empty">
+          <span class="viewfinder" aria-hidden="true"><span class="camera-icon"></span></span>
+          <h2 id="message">Otvori prenos</h2>
+          <p id="hint">Unesi ključ za gledanje koji je podešen na serveru.</p>
+          <form id="access-form">
+            <label for="access-key" class="sr-only">Ključ za gledanje</label>
+            <input id="access-key" type="password" placeholder="Ključ za gledanje" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="128" required>
+            <button class="primary" type="submit">Poveži se</button>
+          </form>
+        </div>
+      </div>
+      <div class="monitor-footer">
+        <div class="controls">
+          <button id="rotate" type="button" disabled>Okreni 90°</button>
+          <button id="expand" type="button" aria-pressed="false" disabled>Ceo ekran</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
